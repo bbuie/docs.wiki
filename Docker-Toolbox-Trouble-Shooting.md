@@ -1,9 +1,10 @@
-###Best practices
+### Best practices
 - Run `docker-compose down -v` when you're done working on a project. (note: some projects may refresh the database on docker-compose down -v)
-- Run `docker-machine stop` before shutting down your computer
+- Run `docker-machine stop` before shutting down your computer (not applicable to Docker Destop)
 - Some operating systems cause issues if your containers are running when they go to sleep. Try stop containers if you can before your computer goes to sleep (e.g. hit `CTRL C` on terminal running container)
+- If running Docker Desktop for Mac, make sure that cloud sync is not turned on for the folders where your code lives, cloud sync can cause issues with the link between volumes and the local file system.
 
-###Things you'll need
+### Things you'll need
 - These instructions are for Docker Toolbox, not Docker. 
 - **Container name:** called containter_name below
     - See docker-compose.yml file. This can be specified there via `containter_name: zzzz` in a service
@@ -94,6 +95,18 @@ You'll sometimes see errors like "No space left on device"
 
 #### To see what is inside a built docker image
 - run `docker run -t -i [image_name] bash` (e.g.  `docker run -t -i image_name bash`)
+
+### Trouble with Docker Desktop for Mac
+
+#### If when first building from a repo you see errors appearing to stem from missing files e.g. 
+`PHP Fatal error:  Uncaught Error: Class 'Illuminate\Foundation\Application' not found`
+
+-or-
+
+`Module build failed: Error: ENOENT: no such file or directory, open '/var/www/html/node_modules/...`
+
+1. Make sure that you do not have cloud sync turned on for the folder containing the code or one of its parent folders. If you did, turn off cloud sync, or relocate the code to a folder not using cloud sync.
+2. Restart Docker Desktop and reattempt building by running `docker-compose down -v` followed by `docker-compose up --build`
 
 ### Helpful Commands
 
