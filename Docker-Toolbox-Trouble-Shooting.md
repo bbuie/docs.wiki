@@ -50,7 +50,7 @@ You can attempt to regenerate them using 'docker-machine regenerate-certs [name]
 
 #### `E: Failed to fetch http://archive.ubuntu.com`
 
-This seems very similar to the temporary failing error earlier, but if those steps don't work, try increasing the memory of your docker machine as noted above. 
+This seems very similar to the temporary failing error earlier, but those steps didn't work...sill looking for a solution here. 
 
 #### If you see `Cannot start service [your_service]: driver failed programming external connectivity on endpoint [container_name]` or `Bind for 0.0.0.0:8000 failed`
 
