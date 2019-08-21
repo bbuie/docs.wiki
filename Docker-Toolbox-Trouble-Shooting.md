@@ -19,7 +19,7 @@ Many problems using docker result from not properly shutting down your container
 
 In addition, I highly recommend cleaning up dangling and old images/containers/volumes from time to time. The commands to do this are below.
 
-#### Unexplained errors
+#### Unexplained errors: increase the memory of your docker-machine
 - If you've tried everything below and you just can't get it to work, the problem is sometimes that your VM is running out of memory
 - Increase your memory with these commands
     1. remove your default machine `docker-machine rm -f default`
@@ -48,6 +48,10 @@ You can attempt to regenerate them using 'docker-machine regenerate-certs [name]
 
 1. Run `docker-machine restart`
 
+#### `E: Failed to fetch http://archive.ubuntu.com`
+
+This seems very similar to the temporary failing error earlier, but if those steps don't work, try increasing the memory of your docker machine as noted above. 
+
 #### If you see `Cannot start service [your_service]: driver failed programming external connectivity on endpoint [container_name]` or `Bind for 0.0.0.0:8000 failed`
 
 1. Make sure you run `docker-compose down -v;` on all other containers that could still be open
@@ -55,6 +59,10 @@ You can attempt to regenerate them using 'docker-machine regenerate-certs [name]
 #### If you see `IOError: [Errno 13] Permission denied:`
 
 The cause of this for me was that a file I had downloaded didn't have the right permissions set for some reason. I had to delete the file in question and re-download it. You could probably change the owner of the file as well. 
+
+
+
+
 
 #### To update your `node_modules` and/or `bower_components` folder in docker
 1. Run `docker-compose down -v; docker-compose up --build`
