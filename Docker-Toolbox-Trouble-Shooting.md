@@ -49,7 +49,7 @@ You can attempt to regenerate them using 'docker-machine regenerate-certs [name]
 1. Run `docker-machine restart`
 2. Sometimes this is just a mirror online that is temporarily down and you just have to try again later. 
 
-#### `E: Failed to fetch http://archive.ubuntu.com`
+#### If you see `E: Failed to fetch http://archive.ubuntu.com`
 
 1. This seems very similar to the temporary failing error earlier, but those steps didn't work...sill looking for a solution here. 
 2. Sometimes this is just a mirror online that is temporarily down and you just have to try again later. 
