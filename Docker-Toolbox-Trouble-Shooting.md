@@ -23,7 +23,7 @@ In addition, I highly recommend cleaning up dangling and old images/containers/v
 - If you've tried everything below and you just can't get it to work, the problem is sometimes that your VM is running out of memory
 - Increase your memory with these commands
     1. remove your default machine `docker-machine rm -f default`
-    1. add a new, larger machine than the default one `docker-machine create --virtualbox-memory "4096" --virtualbox-disk-size "20000" --virtualbox-cpu-count "2" --driver virtualbox default`
+    1. add a new, larger machine than the default one `docker-machine create --virtualbox-memory "6096" --virtualbox-disk-size "30000" --virtualbox-cpu-count "4" --driver virtualbox default`
         - Note: these steps haven't been tested and these sizes haven't either
     1. the numbers you use in the previous step may need to be altered based on the resources available on your machine, but I recommend giving the VM as many resources as you can spare. That said, I don't know the negative concequenses of giving the VM too much.
 - Important: deleting your docker machine may cause you to lose data stored in named volumes. It may also cause your images to re-build
