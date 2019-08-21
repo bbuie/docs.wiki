@@ -63,7 +63,9 @@ These errors pop up for several different reasons so hopefully one of the soluti
 The cause of this for me was that a file I had downloaded didn't have the right permissions set for some reason. I had to delete the file in question and re-download it. You could probably change the owner of the file as well. 
 
 
-
+#### If you see `file not found` or `directory not found` errors
+1. make sure that the folder that your files are in is shared with your virtualbox machine
+1. See VirtualBox > settings > shared folders
 
 
 #### To update your `node_modules` and/or `bower_components` folder in docker
