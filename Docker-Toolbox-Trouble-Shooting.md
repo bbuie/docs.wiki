@@ -44,15 +44,11 @@ You can attempt to regenerate them using 'docker-machine regenerate-certs [name]
 1. Try `docker-machine start default`
 1. Run `eval "$(docker-machine env default)"`
 
-#### If you see `Temporary failure resolving 'archive.ubuntu.com'` or any other network error
+#### If you see `Temporary failure resolving 'archive.ubuntu.com'` OR `E: Failed to fetch http://archive.ubuntu.com` OR any other network error
 
 1. Run `docker-machine restart`
-2. Sometimes this is just a mirror online that is temporarily down and you just have to try again later. 
-
-#### If you see `E: Failed to fetch http://archive.ubuntu.com`
-
-1. This seems very similar to the temporary failing error earlier, but those steps didn't work...sill looking for a solution here. 
-2. Sometimes this is just a mirror online that is temporarily down and you just have to try again later. 
+2. You may need to restart your computer. Sometimes the networks get messed and just need to be restarted. 
+2. Sometimes this is just a mirror online that is temporarily down and you just have to try again later.
 
 #### If you see `Cannot start service [your_service]: driver failed programming external connectivity on endpoint [container_name]` or `Bind for 0.0.0.0:8000 failed`
 
