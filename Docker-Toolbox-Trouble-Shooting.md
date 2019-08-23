@@ -71,6 +71,7 @@ These errors probably mean that a folder is not mounting correctly.
   1. See VirtualBox > settings > shared folders
   1. Restart the machine `docker-machine restart`
 1. Make sure VirtualBox is running the latest version
+  1. If not, make sure to stop all running machines, upgrade VirtualBox, and then try again.
 
 
 #### To update your `node_modules` and/or `bower_components` folder in docker
