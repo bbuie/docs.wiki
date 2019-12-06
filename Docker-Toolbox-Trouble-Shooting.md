@@ -50,6 +50,7 @@ These errors pop up for several different reasons so hopefully one of the soluti
 
 1. Try to re-run the build command, sometimes the servers just let us connect
 1. Try restarting the docker machine `docker-machine restart`
+1. Try running the command `dockerCleanAll` found below in helpful commands
 1. Try restarting your computer. Sometimes the networks get messed and just need to be restarted. 
 1. Try again later. Sometimes this is just a mirror online that is temporarily down and you just have to try again later.
 1. If nothing works, you may need to increase the memory of your docker-machine (see steps above)
