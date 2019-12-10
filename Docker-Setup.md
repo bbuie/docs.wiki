@@ -19,9 +19,6 @@ Using docker for local development is a bit of a paradigm shift. The most import
             - Note: especially for windows OS, it is very important that the folder is in your computer's USER directory!
         1. open up a terminal and navigate to the new folder (e.g. `cd your_user_folder/local_folder_name/`)
         1. run `git clone git_base_repo_link .`
-    1. Import sub modules
-        1. run `git submodule update --init --recursive`
-        1. if this project doesn't have submodules, nothing will happen here
     1. Download other code that may be needed
         1. Some local environment setups require multiple codebases. If this is the case for this code base, you'll find more steps below under the header "Steps to download code unique to this repository". Follow these steps now.
 1. Install docker
