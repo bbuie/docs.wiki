@@ -4,6 +4,12 @@ You're about to experience the awesomeness of local development with docker. The
 
 Using docker for local development is a bit of a paradigm shift. The most important thing to keep in mind is that if you hit a bug with your local environment, you can bet that others will (or are) too. Instead of just fixing the issue on your virtual machine/container, we now need to fix it in the docker setup so that everyone gets the fix the next time they build their environment.
 
+##Before you begin:
+
+- Make sure you're ready to take notes of any and all issues you have. 
+- If you have to do anything outside of the steps below, we need to note them here for future developers.
+- Ask questions! If you run into a roadblock, ask for help.
+
 ## Setup Steps:
 
 1. Install GIT on your local machine if you don't already have it
@@ -54,3 +60,9 @@ Using docker for local development is a bit of a paradigm shift. The most import
     1. Open Google Chrome (or another web browser)
     1. Visit your local_development_url
     1. Expect to see a login form
+
+## Trouble shooting your docker containers:
+
+1. Review all .env files to make sure the url variables are correct. These can vary based on environment
+1. For trouble shooting docker see this [troubleshooting guide](https://github.com/bbuie/docs/wiki/Docker-Toolbox-Trouble-Shooting)
+    - You'll need to note some of the setup definitions noted above
