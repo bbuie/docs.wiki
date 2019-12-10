@@ -4,7 +4,7 @@ You're about to experience the awesomeness of local development with docker. The
 
 Using docker for local development is a bit of a paradigm shift. The most important thing to keep in mind is that if you hit a bug with your local environment, you can bet that others will (or are) too. Instead of just fixing the issue on your virtual machine/container, we now need to fix it in the docker setup so that everyone gets the fix the next time they build their environment.
 
-##Before you begin:
+## Before you begin:
 
 - Make sure you're ready to take notes of any and all issues you have. 
 - If you have to do anything outside of the steps below, we need to note them here for future developers.
