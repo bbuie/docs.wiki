@@ -61,5 +61,7 @@ Using docker for local development is a bit of a paradigm shift. The most import
 ## Trouble shooting your docker containers:
 
 1. Review all .env files to make sure the url variables are correct. These can vary based on environment
+  - If you need to make any changes, some projects like Laravel need you to refresh the config cache
+    - Laravel `php artisan config:cache; php artisan config:clear; php artisan cache:clear`
 1. For trouble shooting docker see this [troubleshooting guide](https://github.com/bbuie/docs/wiki/Docker-Toolbox-Trouble-Shooting)
     - You'll need to note some of the setup definitions noted above
