@@ -12,9 +12,9 @@ If for any reason you need to restore you can use the the below
 
 - Example of restoring table
 
-  - mysql -u INSERT_USERNAME -p -h INSERT_HOST  -P INSERT_PORT INSERT_DATABASE_NAME  < tableexport.sql
+  - `mysql -u INSERT_USERNAME -p -h INSERT_HOST  -P INSERT_PORT INSERT_DATABASE_NAME  < tableexport.sql`
 
 
 - Example of restoring database
 
-  - mysql -u INSERT_USERNAME -p -h INSERT_HOST  -P INSERT_PORT < dbexport.sql
+  - `mysql -u INSERT_USERNAME -p -h INSERT_HOST  -P INSERT_PORT < dbexport.sql`
