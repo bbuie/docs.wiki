@@ -36,13 +36,16 @@ Using docker for local development is a bit of a paradigm shift. The most import
         - Install docker and docker-compose.
         - Allow docker root permissions if asked.
         - Add docker to your startup applications
-1. Open the "Docker Quickstart Terminal"
-    - You should see a docker whale at the top of the terminal where you can type commands
-        - Note: you may want to note your docker machine's IP address (e.g. 192.168.99.100)
-    - Navigate your computers file system to the cloned repository folder (created above) (e.g. `cd your_user_folder/local_folder_name/`)
+1. Make sure docker is running and open a terminal    
+     - Note for Windows machines without HyperV (Windows Pro)
+        - Open the "Docker Quickstart Terminal"
+            - You should see a docker whale at the top of the terminal where you can type commands
+                - Note: you may want to note your docker machine's IP address (e.g. 192.168.99.100)
+            
     - Note: Linux doesn't use docker's quick terminal, instead use docker exec to run commands on the containers.
+1. Navigate in your computer's file system to the cloned repository folder (created above) (e.g. `cd your_user_folder/local_folder_name/`)
 1. Magically create all the docker containers needed to run the code
-    - In the quick start terminal run `docker-compose down -v; docker-compose up --build`
+    - In the terminal run `docker-compose down -v; docker-compose up --build`
         - Note Linux users: docker needs root access to run properly. If you get an error try to run `sudo docker-compose up --build`
     - You should expect it print a lot to the console while it...
         1. builds your docker services (and by extension your images)
@@ -50,7 +53,7 @@ Using docker for local development is a bit of a paradigm shift. The most import
         1. runs the entrypoint files for all services
     - Don't wait around, this takes a while so go do something else productive
         - Note: you may see some warnings and even some errors (hopefully not errors) but as long as you don't see a container exit, then you're probably in good shape.
-    - Containers are not ready till you see your containers_finished_running_string (see above)
+    - Containers are not ready till you see your containers_finished_running_string (see your project specific docs for what this might look like)
         - You may have to search this string in your console from time to time just to make sure it is done
         - If you ever see a string similar to "docker_container_names exited with code 0" then something went wrong
 1. View your site's local_development_url
@@ -63,6 +66,6 @@ Using docker for local development is a bit of a paradigm shift. The most import
 1. Review all .env files to make sure the url variables are correct. These can vary based on environment
     - If you need to make any changes, some projects like Laravel need you to connect to the container and refresh the config cache
       - See troubleshooting guide below to connect to the container
-      - Laravel `php artisan config:cache; php artisan config:clear; php artisan cache:clear`
+      - Clear Laravel config cache `php artisan config:cache; php artisan config:clear; php artisan cache:clear`
 1. For trouble shooting docker see this [troubleshooting guide](https://github.com/bbuie/docs/wiki/Docker-Toolbox-Trouble-Shooting)
-    - You'll need to note some of the setup definitions noted above
+    - You'll need to note some of the setup definitions in your project repository
