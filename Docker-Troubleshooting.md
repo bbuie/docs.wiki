@@ -15,6 +15,9 @@ These are instructions for troubleshooting Docker for Windows or Mac. For old fi
 
 ### Trouble Shooting
 
+#### If a container won't create
+- Make sure docker has access to the folder your code is in. (See docker > settings > resources > filesharing)
+
 #### Unexplained errors: increase the memory of your docker-machine
 - If you've tried everything below and you just can't get it to work, the problem is sometimes that your VM is running out of memory
 - Increase your memory in Docker > settings > resources
