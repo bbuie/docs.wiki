@@ -1,11 +1,13 @@
+These are instructions for troubleshooting Docker for Windows or Mac. For old file for troubleshooting [Docker Toolbox](https://github.com/bbuie/docs/wiki/Docker-Toolbox-Troubleshooting). 
+
 ### Best practices
+- The best command to run containers is `docker-compose down -v; docker-compose up --build`. Notice the down command first. This just keeps thinks clean. 
 - Run `docker-compose down -v` when you're done working on a project. (note: some projects may refresh the database on docker-compose down -v)
-- Run `docker-machine stop` before shutting down your computer (not applicable to Docker Destop)
 - Some operating systems cause issues if your containers are running when they go to sleep. Try stop containers if you can before your computer goes to sleep (e.g. hit `CTRL C` on terminal running container)
 - If running Docker Desktop for Mac, make sure that cloud sync is not turned on for the folders where your code lives, cloud sync can cause issues with the link between volumes and the local file system.
+- We highly recommend cleaning up dangling and old images/containers/volumes from time to time. The commands to do this are below.
 
 ### Things you'll need
-- These instructions are for Docker Toolbox, not Docker. 
 - **Container name:** called containter_name below
     - See docker-compose.yml file. This can be specified there via `containter_name: zzzz` in a service
 - **Volume name:** called volume_name below
@@ -13,43 +15,30 @@
 
 ### Trouble Shooting
 
-#### General maintenance and upkeep
-
-Many problems using docker result from not properly shutting down your containers (`docker-compose down -v;`) after you're done using them, as well as shutting down your docker machine before you shutdown your computer (e.g. `docker-machine stop`). 
-
-In addition, I highly recommend cleaning up dangling and old images/containers/volumes from time to time. The commands to do this are below.
-
 #### Unexplained errors: increase the memory of your docker-machine
 - If you've tried everything below and you just can't get it to work, the problem is sometimes that your VM is running out of memory
-- Increase your memory with these commands
-    1. remove your default machine `docker-machine rm -f default`
-    1. add a new, larger machine than the default one `docker-machine create --virtualbox-memory "8000" --virtualbox-disk-size "30000" --virtualbox-cpu-count "4" --driver virtualbox default`
-        - Note: these steps haven't been tested and these sizes haven't either
-    1. the numbers you use in the previous step may need to be altered based on the resources available on your machine, but I recommend giving the VM as many resources as you can spare. That said, I don't know the negative concequenses of giving the VM too much.
+- Increase your memory in Docker > settings > resources
+    1. the increased amount required may vary based on the project, but we recommend giving the VM as many resources as you can spare. That said, I don't know the any negative consequences of giving the VM too much.
 - Important: deleting your docker machine may cause you to lose data stored in named volumes. It may also cause your images to re-build
 - Note: This should only be needed in very difficult issues. If you find yourself following these steps often, then you ought to look into other ways to solve your problem.
 
 #### If you see `SSL error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`
 
-1. Run `docker-machine restart`
-2. Then `docker-machine env`
-   - You should see something like the following: 
-   `Error checking TLS connection: Error checking and/or regenerating the certs: There was an error validating certificates for host "192.168.99.100:2376": x509: certificate has expired or is not yet valid
-You can attempt to regenerate them using 'docker-machine regenerate-certs [name]'.`
-3. Run `docker-machine regenerate-certs` and confirm Y to regenerate SSL certificates.
-5. Run `docker-machine env` to confirm everything looks good.
+1. try restarting docker
 
 #### If you see `Couldn't connect to Docker daemon`
 
-1. Try `docker-machine start default`
-1. Run `eval "$(docker-machine env default)"`
+1. make sure docker is started
 
 #### If you see `Temporary failure resolving 'archive.ubuntu.com'` OR `E: Failed to fetch http://archive.ubuntu.com` OR any other network error
 
 These errors pop up for several different reasons so hopefully one of the solutions below will work. 
 
+1. Point DNS server to google
+  - Go to Docker > settings > resources > network and turn on "Manual DNS configuration"
+  - Then set the DNS to `8.8.8.8`
 1. Try to re-run the build command, sometimes the servers just let us connect
-1. Try restarting the docker machine `docker-machine restart`
+1. Try restarting docker
 1. Try running the command `dockerCleanAll` found below in helpful commands
 1. Try restarting your computer. Sometimes the networks get messed and just need to be restarted. 
 1. Try again later. Sometimes this is just a mirror online that is temporarily down and you just have to try again later.
@@ -68,11 +57,7 @@ The cause of this for me was that a file I had downloaded didn't have the right 
 
 These errors probably mean that a folder is not mounting correctly. 
 
-1. make sure that the folder that your files are in is shared with your virtualbox machine
-  1. See VirtualBox > settings > shared folders
-  1. Restart the machine `docker-machine restart`
-1. Make sure VirtualBox is running the latest version
-  1. If not, make sure to stop all running machines, upgrade VirtualBox, and then try again.
+1. make sure that the folder that your files are in is shared with docker
 
 
 #### To update your `node_modules` and/or `bower_components` folder in docker
