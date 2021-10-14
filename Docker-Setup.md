@@ -36,6 +36,7 @@ Using docker for local development is a bit of a paradigm shift. The most import
         - Install docker and docker-compose.
         - Allow docker root permissions if asked.
         - Add docker to your startup applications
+    - Important: after you start docker, make sure you've allocated the maximum amount of memory and CPUs you can spare. You can increase the default under settings > resources > advanced.  
 1. Make sure docker is running and open a terminal    
      - Note for Windows machines without HyperV (Windows Pro)
         - Open the "Docker Quickstart Terminal"
