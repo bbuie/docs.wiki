@@ -1,5 +1,5 @@
 ### Best practices
-- Run `docker compose down -v` when you're done working on a project. (note: some projects may refresh the database on docker-compose down -v)
+- Run `docker-compose down -v` when you're done working on a project. (note: some projects may refresh the database on docker-compose down -v)
 - Run `docker-machine stop` before shutting down your computer (not applicable to Docker Desktop)
 - Some operating systems cause issues if your containers are running when they go to sleep. Try stop containers if you can before your computer goes to sleep (e.g. hit `CTRL C` on terminal running container)
 - If running Docker Desktop for Mac, make sure that cloud sync is not turned on for the folders where your code lives, cloud sync can cause issues with the link between volumes and the local file system.
