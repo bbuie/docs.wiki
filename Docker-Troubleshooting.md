@@ -1,8 +1,8 @@
 These are instructions for troubleshooting Docker for Windows or Mac. For old file for troubleshooting [Docker Toolbox](https://github.com/bbuie/docs/wiki/Docker-Toolbox-Troubleshooting). 
 
 ### Best practices
-- The best command to run containers is `docker-compose down -v; docker-compose up --build`. Notice the down command first. This just keeps thinks clean. 
-- Run `docker-compose down -v` when you're done working on a project. (note: some projects may refresh the database on docker-compose down -v)
+- The best command to run containers is `docker compose down -v; docker compose up --build`. Notice the down command first. This just keeps thinks clean. 
+- Run `docker compose down -v` when you're done working on a project. (note: some projects may refresh the database on docker compose down -v)
 - Some operating systems cause issues if your containers are running when they go to sleep. Try stop containers if you can before your computer goes to sleep (e.g. hit `CTRL C` on terminal running container)
 - If running Docker Desktop for Mac, make sure that cloud sync is not turned on for the folders where your code lives, cloud sync can cause issues with the link between volumes and the local file system.
 - We highly recommend cleaning up dangling and old images/containers/volumes from time to time. The commands to do this are below.
@@ -49,7 +49,7 @@ These errors pop up for several different reasons so hopefully one of the soluti
 
 #### If you see `Cannot start service [your_service]: driver failed programming external connectivity on endpoint [container_name]` or `Bind for 0.0.0.0:8000 failed`
 
-1. Make sure you run `docker-compose down -v;` on all other containers that could still be open
+1. Make sure you run `docker compose down -v;` on all other containers that could still be open
 
 #### If you see `IOError: [Errno 13] Permission denied:`
 
@@ -64,13 +64,13 @@ These errors probably mean that a folder is not mounting correctly.
 
 
 #### To update your `node_modules` and/or `bower_components` folder in docker
-1. Run `docker-compose down -v; docker-compose up --build`
+1. Run `docker compose down -v; docker compose up --build`
     - This will only work if the bower.json or package.json has changed. Docker will see the change and update the packages
     - Note: sometimes this doesn't work, so you may have to move on to later steps
 1. First try to start the container_name container 
     1. Open the Docker Quick Start Terminal 
     1. Navigate to where this code is located on your computer
-    1. Start container_name by running `docker-compose up`
+    1. Start container_name by running `docker compose up`
 1. If the container doesn't exit (i.e. if the terminal just stops and doesn't let you type)
     1. Open a new Docker Quickstart Terminal
     1. Connect to the running container `docker exec -it container_name bash`
@@ -79,10 +79,10 @@ These errors probably mean that a folder is not mounting correctly.
     1. Delete the volume holding your node_modules 
         1. Run `docker volume rm [volume_name]` e.g. `docker volume rm foldername_node_modules`
             - Note: to find your volume name, list all volumes on your machine with the `docker volume ls`
-            - Note: if you get this error `Unable to remove volume, volume still in use:` you may need to run `docker-compose down`
+            - Note: if you get this error `Unable to remove volume, volume still in use:` you may need to run `docker compose down`
     1. Delete the volume holding your bower_components
         1. See instructions to delete volume for node_modules, just change the [volume name]
-    1. Run `docker-compose up --build`
+    1. Run `docker compose up --build`
 
 #### If you run out of space on the device
 
@@ -113,7 +113,7 @@ You'll sometimes see errors like "No space left on device"
 `Module build failed: Error: ENOENT: no such file or directory, open '/var/www/html/node_modules/...`
 
 1. Make sure that you do not have cloud sync turned on for the folder containing the code or one of its parent folders. If you did, turn off cloud sync, or relocate the code to a folder not using cloud sync.
-2. Restart Docker Desktop and reattempt building by running `docker-compose down -v` followed by `docker-compose up --build`
+2. Restart Docker Desktop and reattempt building by running `docker compose down -v` followed by `docker compose up --build`
 
 ### Helpful Commands
 
@@ -131,7 +131,7 @@ dockerConnectPs(){
 dockerConnectImage(){
 	docker run --rm -it $1
 }
-alias dockerUp="docker-compose down -v; docker-compose up --build"
-alias dockerDown="docker-compose down -v;"
-alias dockerStop="docker-compose down -v; docker-machine stop"
+alias dockerUp="docker compose down -v; docker compose up --build"
+alias dockerDown="docker compose down -v;"
+alias dockerStop="docker compose down -v; docker-machine stop"
 ```
