@@ -70,5 +70,5 @@ Using docker for local development is a bit of a paradigm shift. The most import
     - If you need to make any changes, some projects like Laravel need you to connect to the container and refresh the config cache
       - See troubleshooting guide below to connect to the container
       - Clear Laravel config cache `php artisan config:cache; php artisan config:clear; php artisan cache:clear`
-1. For trouble shooting docker see this [troubleshooting guide](https://github.com/bbuie/docs/wiki/Docker-Troubleshooting)
+1. For additional trouble shooting information see this [troubleshooting guide](https://github.com/bbuie/docs/wiki/Docker-Troubleshooting)
     - You'll need to note some of the setup definitions in your project repository
