@@ -5,6 +5,7 @@ These are instructions for troubleshooting Docker for Windows or Mac. For old fi
 - Run `docker compose down -v` when you're done working on a project. (note: some projects may refresh the database on docker compose down -v)
 - Some operating systems cause issues if your containers are running when they go to sleep. Try stop containers if you can before your computer goes to sleep (e.g. hit `CTRL C` on terminal running container)
 - If running Docker Desktop for Mac, make sure that cloud sync is not turned on for the folders where your code lives, cloud sync can cause issues with the link between volumes and the local file system.
+- If you you haven't rebuilt the project from scratch in a while, you can do so by deleting all the related images noted in the docker/README.md file. 
 - We highly recommend cleaning up dangling and old images/containers/volumes from time to time. The commands to do this are below.
 
 ### Things you'll need
