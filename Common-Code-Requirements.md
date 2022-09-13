@@ -34,6 +34,8 @@ This file is a work in progress and we welcome additions/edits. The goal here is
        1. Avoid anonymous functions whenever possible. 
    1. Complex associative arrays need to be given a less complex name 
        1. Recommend `var someObject = someArray[someOtherArray[index]]; someObject.push;` not `someArray[someOtherArray[index]].push()`
+   1. Logical statement should always be readable
+       - Recommend `var noCompaniesFound = city['west_side'].length < 0; if(noCompaniesFound){...}`
 
 1. Don't leave commented code
    - In otherwords, leave unused code in a codebase because you're worried about losing some previous logic
@@ -120,8 +122,8 @@ This file is a work in progress and we welcome additions/edits. The goal here is
     1. Buttons
         1. Button Feedback  
             1. A user should never have to wonder if their action was received
-            1. If a user clicks a button for an asyncronous action, the user should be shown a spinner or loader immediately
-        1. Prevent double clikcs
+            1. If a user clicks a button for an asynchronous action, the user should be shown a spinner or loader immediately
+        1. Prevent double clicks
             1. The instant a button is clicked, it should be disabled or hidden to prevent double clicks
     1. Errors/Warnings/Success Feedback
         1. All actions should give both success or error feedback
