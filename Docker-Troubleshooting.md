@@ -16,8 +16,11 @@ These are instructions for troubleshooting Docker for Windows or Mac. For old fi
 
 ### Trouble Shooting
 
-#### If a container won't create
+#### If a container won't build
 - Make sure docker has access to the folder your code is in. (See docker > settings > resources > filesharing)
+
+#### If container wont start
+- Find the entrypoint start.sh file and replace the last command with `tail -f /dev/null`, this will keep the container running indefinitely and allow you to connect to the container (see helpful commands below) and test the command within the container so you can troubleshoot what may cause it to not start. 
 
 #### Unexplained errors: increase the memory of your docker-machine
 - If you've tried everything below and you just can't get it to work, the problem is sometimes that your VM is running out of memory
