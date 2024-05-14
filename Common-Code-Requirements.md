@@ -23,8 +23,8 @@ This file is a work in progress and we welcome additions/edits. The goal here is
    1. In a perfect world, every line of code should be understandable even without seeing much of its context
        1. This isn't always possible, but to the extent we can, we do
    1. Variables/properties/function argument names should represent what they are
-       1. Recommend `var permissionsCommaSeparated = 'string'` not `var p = 'string`
-   1. Boolean variables/proerties/function argument should be named as questions or as statements
+       1. Recommend `var permissionsCommaSeparated = 'string'` not `var p = 'string'`
+   1. Boolean variables/properties/function argument should be named as questions or as statements
        1. Recommend `var isLoadingSomething = true` not `var spinner = true`
        1. Recommend `var codeHasBeenApplied = true` not `var applied = true`
        1. The goal is to make logical statements more readable
